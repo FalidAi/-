@@ -14,7 +14,6 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
 .btn.small{padding:8px 12px;font-size:14px;border-radius:12px}
 .btn.gold{background:linear-gradient(180deg,#ffe89a,#ffc23d);box-shadow:0 4px 0 #a97a11,0 6px 18px rgba(0,0,0,.5)}
 .btn.red{background:linear-gradient(180deg,#ffb3b3,#ff6b6b);box-shadow:0 4px 0 #a02b2b,0 6px 18px rgba(0,0,0,.5)}
-/* HUD */
 #hud{position:absolute;inset:0;pointer-events:none}
 #topbar{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 #stats{background:rgba(8,18,34,.72);border:1px solid rgba(120,200,255,.35);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.5;backdrop-filter:blur(6px)}
@@ -25,44 +24,40 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
 #rightbtns{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 #prompt{position:absolute;bottom:34%;left:50%;transform:translateX(-50%);background:rgba(8,18,34,.85);border:1px solid #6fd0ff;border-radius:14px;padding:10px 18px;font-weight:700;font-size:15px;display:none;pointer-events:auto;cursor:pointer;box-shadow:0 0 24px rgba(90,190,255,.5)}
 #crosshair{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #7fd4ff;opacity:.85}
-/* touch */
 #stick{position:absolute;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(120,200,255,.10);border:2px solid rgba(120,200,255,.35);pointer-events:auto;display:none}
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#cdf1ff,#5bb8ff);box-shadow:0 3px 10px rgba(0,0,0,.5)}
 #fireBtn{position:absolute;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:88px;height:88px;border-radius:50%;font-size:30px;pointer-events:auto;display:none;background:linear-gradient(180deg,#a8e9ff,#5bb8ff);border:none;box-shadow:0 5px 0 #2b6ea8}
-#actBtn{position:absolute;right:118px;bottom:calc(30px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;font-size:22px;pointer-events:auto;display:none;background:linear-gradient(180deg,#ffe89a,#ffc23d);border:none;box-shadow:0 5px 0 #a97a11}
-/* overlays */
+#actBtn{position:absolute;right:116px;bottom:calc(28px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;font-size:22px;pointer-events:auto;display:none;background:linear-gradient(180deg,#ffe89a,#ffc23d);border:none;box-shadow:0 5px 0 #a97a11}
+#jumpBtn{position:absolute;right:18px;bottom:calc(122px + env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;font-size:26px;pointer-events:auto;display:none;background:linear-gradient(180deg,#c8ffb0,#67d94a);border:none;box-shadow:0 5px 0 #2e7a1a}
+#downBtn{position:absolute;right:116px;bottom:calc(108px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;font-size:22px;pointer-events:auto;display:none;background:linear-gradient(180deg,#a8e9ff,#5bb8ff);border:none;box-shadow:0 5px 0 #2b6ea8}
 .overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(3,8,18,.86);backdrop-filter:blur(7px);padding:16px}
 .overlay.show{display:flex}
 .panel{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#0e1b30,#081120);border:1px solid rgba(120,200,255,.4);border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
 .panel h2{font-size:22px;margin-bottom:12px;color:#a8e9ff;text-align:center}
 .panel p{font-size:15px;line-height:1.55;margin-bottom:12px;opacity:.92}
 .center{text-align:center}
-/* cutscene */
 #cutscene .panel{max-width:640px;text-align:center}
-#csText{font-size:19px;line-height:1.6;min-height:110px;display:flex;align-items:center;justify-content:center;font-weight:600}
+#csText{font-size:19px;line-height:1.6;min-height:110px;display:flex;align-items:center;justify-content:center;font-weight:600;transition:opacity .13s}
 #csHint{font-size:13px;opacity:.6;margin-top:14px}
-/* shop */
 .shopitem{display:flex;align-items:center;gap:12px;background:rgba(120,200,255,.07);border:1px solid rgba(120,200,255,.25);border-radius:16px;padding:12px;margin-bottom:10px}
 .shopitem .ico{font-size:26px;width:38px;text-align:center}
 .shopitem .txt{flex:1;font-size:14px;line-height:1.35}
 .shopitem .txt b{display:block;font-size:15px;color:#a8e9ff}
-.shopitem button{flex-shrink:0}
-/* puzzle */
 #pads{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
 .pad{aspect-ratio:1;border-radius:18px;border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer;background:rgba(120,200,255,.10);transition:transform .1s,background .15s}
 .pad.lit{background:rgba(255,230,140,.85);transform:scale(1.07);box-shadow:0 0 26px rgba(255,220,120,.8)}
 .pad:active{transform:scale(.95)}
-/* gift game */
-#giftArea{position:relative;width:100%;height:56vh;max-height:420px;background:radial-gradient(ellipse at 50% 0%,#16304d,#081120);border:1px solid rgba(120,200,255,.3);border-radius:18px;overflow:hidden;margin:12px 0}
+#giftArea{position:relative;width:100%;height:56vh;max-height:420px;background:radial-gradient(ellipse at 50% 0%,#16304d,#081120);border:1px solid rgba(120,200,255,.3);border-radius:18px;overflow:hidden;margin:12px 0;touch-action:none}
 .gift{position:absolute;width:46px;height:46px;font-size:34px;line-height:46px;text-align:center;cursor:pointer;will-change:transform}
 #giftHud{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:#a8e9ff}
-/* secret */
 #codeInput{width:100%;padding:14px;border-radius:14px;border:2px solid rgba(120,200,255,.5);background:#081120;color:#eaf2ff;font-size:17px;font-family:inherit;outline:none;margin-bottom:12px}
 #codeInput:focus{border-color:#5bb8ff}
 #devPanel{display:none}
-.toast{position:fixed;left:50%;top:14%;transform:translateX(-50%) translateY(-20px);background:rgba(10,25,45,.95);border:1px solid #6fd0ff;border-radius:14px;padding:12px 20px;font-weight:700;z-index:80;opacity:0;transition:.3s;pointer-events:none}
+.toast{position:fixed;left:50%;top:14%;transform:translateX(-50%) translateY(-20px);background:rgba(10,25,45,.95);border:1px solid #6fd0ff;border-radius:14px;padding:12px 20px;font-weight:700;z-index:80;opacity:0;transition:.3s;pointer-events:none;text-align:center;max-width:80vw}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #fsbtn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60}
+#godBadge{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:none;background:rgba(103,255,176,.18);border:1px solid #67ffb0;color:#67ffb0;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:700}
+#flyToggleBtn{position:fixed;top:calc(58px + env(safe-area-inset-top));right:18px;z-index:20;display:none}
 </style>
 </head>
 <body>
@@ -70,13 +65,10 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
 <div id="ui">
   <div id="hud">
     <div id="topbar">
-      <div id="stats">
-        ❄️ <span id="coins">0</span>
-        <div id="hpwrap"><div id="hpbar"></div></div>
-      </div>
+      <div id="stats">❄️ <span id="coins">0</span><div id="hpwrap"><div id="hpbar"></div></div></div>
       <div id="obj">Загрузка...<small></small></div>
       <div id="rightbtns">
-        <button class="btn small" id="shopBtn">🛒 Магазин</button>
+        <button class="btn small gold" id="shopBtn">🛒 Магазин</button>
         <button class="btn small" id="settingsBtn">⚙️</button>
       </div>
     </div>
@@ -86,11 +78,14 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
   <div id="stick"><div id="knob"></div></div>
   <button id="fireBtn">❄️</button>
   <button id="actBtn">E</button>
+  <button id="jumpBtn">🦘</button>
+  <button id="downBtn">⬇️</button>
 </div>
 
+<div id="godBadge">🔓 РЕЖИМ DETAILS</div>
+<button class="btn small gold" id="flyToggleBtn">🕊️ Полёт</button>
 <button class="btn gold" id="fsbtn">⛶ На весь экран</button>
 
-<!-- CUTSCENE -->
 <div class="overlay" id="cutscene">
   <div class="panel">
     <h2 id="csTitle">Новогодняя Одиссея</h2>
@@ -99,7 +94,6 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
   </div>
 </div>
 
-<!-- PUZZLE -->
 <div class="overlay" id="puzzle">
   <div class="panel">
     <h2>🧩 Тайна снежинок</h2>
@@ -109,7 +103,6 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
   </div>
 </div>
 
-<!-- MINIGAME -->
 <div class="overlay" id="giftgame">
   <div class="panel">
     <h2>🎁 Ловля подарков</h2>
@@ -119,7 +112,6 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
   </div>
 </div>
 
-<!-- SHOP -->
 <div class="overlay" id="shop">
   <div class="panel">
     <h2>🛒 Новогодний магазин</h2>
@@ -129,18 +121,17 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
   </div>
 </div>
 
-<!-- SECRET -->
 <div class="overlay" id="secret">
   <div class="panel">
     <h2>🔐 Секретное меню</h2>
     <div id="codeWrap">
       <p>Введите код доступа:</p>
-      <input id="codeInput" type="text" placeholder="Код..." autocomplete="off">
+      <input id="codeInput" type="text" placeholder="Код..." autocomplete="off" spellcheck="false">
       <button class="btn gold" id="codeGo" style="width:100%;margin-bottom:10px">Войти</button>
     </div>
     <div id="devPanel">
-      <p style="color:#67ffb0">✔ Режим Details активирован!</p>
-      <div class="shopitem"><div class="ico">🕊️</div><div class="txt"><b>Полёт</b>Клавиша F — вкл/выкл. Пробел вверх, Shift вниз</div><button class="btn small" id="devFly">Полёт</button></div>
+      <p style="color:#67ffb0">✔ Режим Falid активирован!</p>
+      <div class="shopitem"><div class="ico">🕊️</div><div class="txt"><b>Полёт</b>F — вкл/выкл. На телефоне — кнопка 🕊️ сверху. Пробел/⬆️ — вверх, Shift/⬇️ — вниз</div><button class="btn small" id="devFly">Полёт</button></div>
       <div class="shopitem"><div class="ico">✨</div><div class="txt"><b>Телепорт</b>Клавиша T — к цели</div><button class="btn small" id="devTp">ТП</button></div>
       <div class="shopitem"><div class="ico">💀</div><div class="txt"><b>Убить всех</b>Клавиша K</div><button class="btn small" id="devKill">Убить</button></div>
       <div class="shopitem"><div class="ico">🏁</div><div class="txt"><b>Пропустить игру</b>Сразу финал</div><button class="btn small" id="devSkip">Скип</button></div>
@@ -154,12 +145,8 @@ canvas{display:block;position:fixed;inset:0;touch-action:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* =========================================================
-   НОВОГОДНЯЯ ОДИССЕЯ — 3D от 1-го лица
-   ========================================================= */
 const IS_TOUCH = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
 
-/* ---------- СЦЕНА ---------- */
 const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(innerWidth, innerHeight);
@@ -174,16 +161,12 @@ camera.rotation.order = 'YXZ';
 
 const clock = new THREE.Clock();
 
-/* ---------- СВЕТ ---------- */
 scene.add(new THREE.HemisphereLight(0x9fd4ff, 0x1a2438, 0.95));
 const sun = new THREE.DirectionalLight(0xfff0d0, 0.85);
-sun.position.set(40, 70, 30);
-scene.add(sun);
+sun.position.set(40, 70, 30); scene.add(sun);
 const moon = new THREE.DirectionalLight(0x88bbff, 0.35);
-moon.position.set(-50, 40, -40);
-scene.add(moon);
+moon.position.set(-50, 40, -40); scene.add(moon);
 
-/* ---------- СОСТОЯНИЕ ---------- */
 const state = {
   coins: 0, stage: 0, hp: 100, maxHp: 100,
   baseSpeed: 6.2, baseJump: 7.0, dmg: 1,
@@ -209,14 +192,13 @@ const POINTS = {
   santa:    new THREE.Vector3(0, 0, -92)
 };
 
-/* ---------- МИР ---------- */
-const groundMat = new THREE.MeshStandardMaterial({color:0xdceaf7, roughness:0.95});
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500, 1, 1), groundMat);
-ground.rotation.x = -Math.PI/2;
-scene.add(ground);
-
 const worldGroup = new THREE.Group();
 scene.add(worldGroup);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500),
+  new THREE.MeshStandardMaterial({color:0xdceaf7, roughness:0.95}));
+ground.rotation.x = -Math.PI/2;
+scene.add(ground);
 
 function makeTree(x, z, s){
   const g = new THREE.Group();
@@ -257,7 +239,6 @@ function makeHouse(x, z, rot){
   return g;
 }
 
-// деревья по кругу
 const TREE_COUNT = IS_TOUCH ? 55 : 90;
 for(let i=0;i<TREE_COUNT;i++){
   const a = Math.random()*Math.PI*2;
@@ -266,37 +247,40 @@ for(let i=0;i<TREE_COUNT;i++){
   if(Math.abs(x) < 12 && z > -110 && z < 20) continue;
   worldGroup.add(makeTree(x, z, 0.8 + Math.random()*0.9));
 }
-// домики
 [[-45,25],[42,18],[-28,-70],[30,-72],[-60,-15],[58,-10]].forEach(p=>{
   worldGroup.add(makeHouse(p[0], p[1], Math.random()*Math.PI*2));
 });
 
-/* ---------- САНТА (в клетке) ---------- */
+/* ---------- САНТА с отдельной группой клетки ---------- */
 const santaGroup = new THREE.Group();
+const santaBody = new THREE.Group();
+const cageGroup = new THREE.Group();
 (function(){
   const red = new THREE.MeshStandardMaterial({color:0xd12f2f});
   const white = new THREE.MeshStandardMaterial({color:0xf7fbff});
   const skin = new THREE.MeshStandardMaterial({color:0xffcaa0});
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 1.4, 10), red);
-  body.position.y = 1.0; santaGroup.add(body);
+  body.position.y = 1.0; santaBody.add(body);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 14, 12), skin);
-  head.position.y = 2.0; santaGroup.add(head);
+  head.position.y = 2.0; santaBody.add(head);
   const beard = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 10), white);
-  beard.position.set(0, 1.78, 0.16); beard.scale.set(1, 1.05, 0.8); santaGroup.add(beard);
+  beard.position.set(0, 1.78, 0.16); beard.scale.set(1, 1.05, 0.8); santaBody.add(beard);
   const hat = new THREE.Mesh(new THREE.ConeGeometry(0.44, 0.75, 12), red);
-  hat.position.y = 2.48; santaGroup.add(hat);
+  hat.position.y = 2.48; santaBody.add(hat);
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), white);
-  ball.position.y = 2.88; santaGroup.add(ball);
-  // клетка
+  ball.position.y = 2.88; santaBody.add(ball);
+  santaGroup.add(santaBody);
+
   const barMat = new THREE.MeshStandardMaterial({color:0x9fb6cc, metalness:0.8, roughness:0.3});
   for(let i=0;i<10;i++){
     const a = i/10*Math.PI*2;
     const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,3.4,6), barMat);
     bar.position.set(Math.cos(a)*1.7, 1.7, Math.sin(a)*1.7);
-    santaGroup.add(bar);
+    cageGroup.add(bar);
   }
   const cageTop = new THREE.Mesh(new THREE.CylinderGeometry(1.85,1.85,0.14,16), barMat);
-  cageTop.position.y = 3.45; santaGroup.add(cageTop);
+  cageTop.position.y = 3.45; cageGroup.add(cageTop);
+  santaGroup.add(cageGroup);
 })();
 santaGroup.position.copy(POINTS.santa);
 santaGroup.rotation.y = Math.PI;
@@ -315,8 +299,8 @@ const crystals = [];
   scene.add(c); crystals.push(c);
 });
 
-/* ---------- ЗОНЫ ЗАДАНИЙ ---------- */
-function makeZone(pos, color, label){
+/* ---------- ЗОНЫ ---------- */
+function makeZone(pos, color){
   const g = new THREE.Group();
   const ring = new THREE.Mesh(new THREE.RingGeometry(2.6, 3.1, 32),
     new THREE.MeshBasicMaterial({color:color, side:THREE.DoubleSide, transparent:true, opacity:0.75}));
@@ -328,10 +312,10 @@ function makeZone(pos, color, label){
   scene.add(g);
   return {group:g, ring:ring};
 }
-const zonePuzzle   = makeZone(POINTS.puzzle, 0x8fe4ff, 'puzzle');
-const zoneMinigame = makeZone(POINTS.minigame, 0xffd873, 'minigame');
-const zoneFight    = makeZone(POINTS.fight, 0xff6b6b, 'fight');
-const zoneSanta    = makeZone(POINTS.santa, 0x67ffb0, 'santa');
+const zonePuzzle   = makeZone(POINTS.puzzle, 0x8fe4ff);
+const zoneMinigame = makeZone(POINTS.minigame, 0xffd873);
+const zoneFight    = makeZone(POINTS.fight, 0xff6b6b);
+const zoneSanta    = makeZone(POINTS.santa, 0x67ffb0);
 
 /* ---------- СНЕГ ---------- */
 (function(){
@@ -351,7 +335,7 @@ const zoneSanta    = makeZone(POINTS.santa, 0x67ffb0, 'santa');
   window._snow = pts;
 })();
 
-/* ---------- СТРЕЛКА-ПОМОЩНИК ---------- */
+/* ---------- СТРЕЛКА ---------- */
 const arrowGroup = new THREE.Group();
 const arrowMesh = new THREE.Mesh(
   new THREE.ConeGeometry(0.34, 1.0, 8),
@@ -360,7 +344,6 @@ const arrowMesh = new THREE.Mesh(
 arrowMesh.rotation.x = Math.PI/2;
 arrowMesh.position.z = 0.5;
 arrowGroup.add(arrowMesh);
-arrowGroup.position.y = 3.4;
 scene.add(arrowGroup);
 
 /* ---------- СНЕЖКИ ---------- */
@@ -390,13 +373,13 @@ function createSnowman(x, z){
   const a2 = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.2,5), stickMat);
   a2.position.set(1.0,1.95,0); a2.rotation.z = -Math.PI/2.4; g.add(a2);
   g.position.set(x, 0, z);
-  g.userData = {hp: 3, maxHp: 3, speed: 1.8 + Math.random()*1.2, hurtCd: 0, dead:false};
+  g.userData = {hp: 3, speed: 1.8 + Math.random()*1.2, hurtCd: 0, dead:false};
   scene.add(g);
   snowmen.push(g);
   return g;
 }
 
-/* ---------- УДАЛЁННЫЕ ИГРОКИ (локальная сеть / вкладки) ---------- */
+/* ---------- СЕТЬ (BroadcastChannel) ---------- */
 const myId = Math.random().toString(36).slice(2, 8);
 const remotes = new Map();
 let netChannel = null;
@@ -409,7 +392,7 @@ try{
       let r = remotes.get(d.id);
       if(!r){
         const g = new THREE.Group();
-        const body = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.35,0.9,6,8) : new THREE.CylinderGeometry(0.35,0.35,1.4,10),
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,1.4,10),
           new THREE.MeshStandardMaterial({color:0x5bb8ff, emissive:0x2266aa, emissiveIntensity:0.5}));
         body.position.y = 1.0; g.add(body);
         const head = new THREE.Mesh(new THREE.SphereGeometry(0.3,12,10),
@@ -426,13 +409,11 @@ try{
       r.ry = d.ry;
     };
   }
-}catch(e){ console.warn('BroadcastChannel недоступен', e); }
+}catch(e){}
 
 setInterval(()=>{
   if(netChannel){
-    try{
-      netChannel.postMessage({id:myId, x:player.pos.x, y:player.pos.y, z:player.pos.z, ry:player.yaw});
-    }catch(e){}
+    try{ netChannel.postMessage({id:myId, x:player.pos.x, y:player.pos.y, z:player.pos.z, ry:player.yaw}); }catch(e){}
   }
 }, 110);
 
@@ -443,19 +424,16 @@ const keys = {};
 addEventListener('keydown', e=>{
   keys[e.code] = true;
   if(e.code === 'KeyE') tryInteract();
-  if(e.code === 'KeyF' && state.god){ state.flying = !state.flying; toast(state.flying ? '🕊️ Полёт включён' : 'Полёт выключен'); }
+  if(e.code === 'KeyF' && state.god){ toggleFly(); }
   if(e.code === 'KeyT' && state.god) godTeleport();
   if(e.code === 'KeyK' && state.god) godKillAll();
   if(state.build){
-    if(e.code === 'Digit1') buildMode = 'tree';
-    if(e.code === 'Digit2') buildMode = 'house';
-    if(e.code === 'Digit3') buildMode = 'snowman';
+    if(e.code === 'Digit1') { buildMode = 'tree'; toast('🌲 Ёлка'); }
+    if(e.code === 'Digit2') { buildMode = 'house'; toast('🏠 Дом'); }
   }
-  if(e.code === 'Space' && state.god && state.flying) e.preventDefault();
 });
 addEventListener('keyup', e=>{ keys[e.code] = false; });
 
-/* ---- мышь ---- */
 let pointerLocked = false;
 renderer.domElement.addEventListener('click', ()=>{
   if(state.uiBlock) return;
@@ -463,9 +441,7 @@ renderer.domElement.addEventListener('click', ()=>{
     renderer.domElement.requestPointerLock();
   }
 });
-document.addEventListener('pointerlockchange', ()=>{
-  pointerLocked = document.pointerLockElement === renderer.domElement;
-});
+document.addEventListener('pointerlockchange', ()=>{ pointerLocked = document.pointerLockElement === renderer.domElement; });
 document.addEventListener('mousemove', e=>{
   if(!pointerLocked) return;
   player.yaw   -= e.movementX * 0.0022;
@@ -477,15 +453,17 @@ renderer.domElement.addEventListener('mousedown', e=>{
   if(e.button === 0) onPrimaryAction();
 });
 
-/* ---- тач: джойстик + обзор ---- */
 const stick = document.getElementById('stick');
 const knob = document.getElementById('knob');
 const fireBtn = document.getElementById('fireBtn');
 const actBtn = document.getElementById('actBtn');
+const jumpBtn = document.getElementById('jumpBtn');
+const downBtn = document.getElementById('downBtn');
 if(IS_TOUCH){
   stick.style.display = 'block';
   fireBtn.style.display = 'block';
   actBtn.style.display = 'block';
+  jumpBtn.style.display = 'block';
 }
 const moveVec = {x:0, y:0};
 let stickId = null, stickCenter = {x:0,y:0};
@@ -533,7 +511,6 @@ renderer.domElement.addEventListener('touchstart', e=>{
     }
   }
 }, {passive:true});
-
 renderer.domElement.addEventListener('touchmove', e=>{
   if(state.uiBlock) return;
   for(const t of e.changedTouches){
@@ -546,7 +523,6 @@ renderer.domElement.addEventListener('touchmove', e=>{
     player.pitch = Math.max(-1.4, Math.min(1.4, player.pitch));
   }
 }, {passive:true});
-
 renderer.domElement.addEventListener('touchend', e=>{
   for(const t of e.changedTouches){
     if(t.identifier === lookId) lookId = null;
@@ -556,7 +532,26 @@ renderer.domElement.addEventListener('touchend', e=>{
 fireBtn.addEventListener('touchstart', e=>{ e.preventDefault(); onPrimaryAction(); }, {passive:false});
 actBtn.addEventListener('touchstart', e=>{ e.preventDefault(); tryInteract(); }, {passive:false});
 
-/* ---- основное действие (выстрел / постройка) ---- */
+jumpBtn.addEventListener('touchstart', e=>{
+  e.preventDefault();
+  if(state.god && state.flying){ keys['Space'] = true; }
+  else if(player.onGround){
+    player.vel.y = state.baseJump * (1 + state.boosts.jump * 0.15);
+    player.onGround = false;
+  }
+}, {passive:false});
+jumpBtn.addEventListener('touchend', e=>{ e.preventDefault(); keys['Space'] = false; }, {passive:false});
+downBtn.addEventListener('touchstart', e=>{ e.preventDefault(); keys['ShiftLeft'] = true; }, {passive:false});
+downBtn.addEventListener('touchend', e=>{ e.preventDefault(); keys['ShiftLeft'] = false; }, {passive:false});
+
+function toggleFly(){
+  if(!state.god) return;
+  state.flying = !state.flying;
+  toast(state.flying ? '🕊️ Полёт включён' : 'Полёт выключен');
+}
+document.getElementById('flyToggleBtn').onclick = toggleFly;
+
+/* ---- действие ---- */
 function onPrimaryAction(){
   if(state.uiBlock) return;
   if(state.build){ tryBuild(); return; }
@@ -578,30 +573,13 @@ function tryBuild(){
   if(hit.distanceTo(player.pos) > 22) { toast('Слишком далеко!'); return; }
   let obj;
   if(buildMode === 'tree') obj = makeTree(hit.x, hit.z, 1);
-  else if(buildMode === 'house') obj = makeHouse(hit.x, hit.z, Math.random()*Math.PI*2);
-  else { obj = createSnowman(hit.x, hit.z); snowmen[snowmen.length-1].userData.dead = true; obj.userData.hp = 999; scene.remove(obj); scene.add(obj); return; }
+  else obj = makeHouse(hit.x, hit.z, Math.random()*Math.PI*2);
   buildGroup.add(obj);
-  toast('Построено! ❄️');
+  toast(buildMode === 'tree' ? '🌲 Ёлка поставлена!' : '🏠 Дом построен!');
 }
 
 /* =========================================================
-   СТРЕЛЬБА
-   ========================================================= */
-function shootSnowball(){
-  if(player.shootCd > 0) return;
-  player.shootCd = 0.28;
-  const dir = new THREE.Vector3();
-  camera.getWorldDirection(dir);
-  const m = new THREE.Mesh(snowballGeo, snowballMat);
-  m.position.copy(camera.position).add(dir.clone().multiplyScalar(0.9));
-  m.userData.vel = dir.clone().multiplyScalar(42);
-  m.userData.life = 2.5;
-  scene.add(m);
-  snowballs.push(m);
-}
-
-/* =========================================================
-   UI ХЕЛПЕРЫ
+   UI
    ========================================================= */
 const $ = id => document.getElementById(id);
 const coinsEl = $('coins'), hpBar = $('hpbar'), objEl = $('obj'), promptEl = $('prompt');
@@ -639,6 +617,7 @@ function cutscene(title, lines, onDone){
   csQueue = lines.slice(); csIndex = 0; csOnDone = onDone;
   $('csTitle').textContent = title;
   $('csText').textContent = csQueue[0];
+  $('csText').style.opacity = 1;
   openOverlay('cutscene');
 }
 $('cutscene').addEventListener('click', ()=>{
@@ -654,7 +633,7 @@ $('cutscene').addEventListener('click', ()=>{
 });
 
 /* =========================================================
-   ГОЛОВОЛОМКА "ТАЙНА СНЕЖИНОК"
+   ГОЛОВОЛОМКА
    ========================================================= */
 const PUZZLE_SYMBOLS = ['❄️','🎁','⭐','🔔','🎄','🍬'];
 let puzzleSeq = [], puzzleInput = [], puzzleLocked = true;
@@ -664,9 +643,7 @@ function buildPads(){
   pads.innerHTML = '';
   PUZZLE_SYMBOLS.forEach((sym, i)=>{
     const d = document.createElement('div');
-    d.className = 'pad';
-    d.textContent = sym;
-    d.dataset.i = i;
+    d.className = 'pad'; d.textContent = sym; d.dataset.i = i;
     d.addEventListener('click', ()=> padClick(i));
     pads.appendChild(d);
   });
@@ -678,11 +655,9 @@ function startPuzzle(){
   $('puzzleMsg').textContent = 'Смотри внимательно...';
   puzzleSeq = [];
   for(let i=0;i<4;i++) puzzleSeq.push(Math.floor(Math.random()*PUZZLE_SYMBOLS.length));
-  puzzleInput = [];
-  puzzleLocked = true;
+  puzzleInput = []; puzzleLocked = true;
   setTimeout(()=>playSequence(0), 700);
 }
-
 function playSequence(idx){
   const pads = document.querySelectorAll('.pad');
   if(idx >= puzzleSeq.length){
@@ -697,7 +672,6 @@ function playSequence(idx){
     setTimeout(()=>playSequence(idx+1), 230);
   }, 480);
 }
-
 function padClick(i){
   if(puzzleLocked) return;
   const pads = document.querySelectorAll('.pad');
@@ -709,8 +683,7 @@ function padClick(i){
     puzzleLocked = true;
     $('puzzleMsg').textContent = '❌ Ошибка! Попробуй снова.';
     setTimeout(()=>{
-      puzzleInput = [];
-      puzzleLocked = true;
+      puzzleInput = []; puzzleLocked = true;
       $('puzzleMsg').textContent = 'Смотри внимательно...';
       setTimeout(()=>playSequence(0), 600);
     }, 900);
@@ -719,17 +692,16 @@ function padClick(i){
   if(puzzleInput.length === puzzleSeq.length){
     puzzleLocked = true;
     $('puzzleMsg').textContent = '✅ Головоломка решена!';
-    addCoins(30);
     setTimeout(()=>{
       closeOverlay('puzzle');
-      completeStage(1);
+      completeStage(2);       // <-- ИСПРАВЛЕНО: 2, не 1
     }, 800);
   }
 }
 $('puzzleClose').onclick = ()=>{ closeOverlay('puzzle'); };
 
 /* =========================================================
-   МИНИ-ИГРА "ЛОВЛЯ ПОДАРКОВ"
+   МИНИ-ИГРА
    ========================================================= */
 let giftRAF = null, giftState = null;
 const GIFT_EMOJI = ['🎁','🎄','⭐','🔔','🍬','🧦'];
@@ -758,14 +730,12 @@ function startGiftGame(){
       el.className = 'gift';
       el.textContent = GIFT_EMOJI[Math.floor(Math.random()*GIFT_EMOJI.length)];
       const x = 10 + Math.random()*(rect.width - 60);
-      el.style.left = x + 'px';
-      el.style.top = '-50px';
+      el.style.left = x + 'px'; el.style.top = '-50px';
       const obj = {el, y:-50, speed: 150 + Math.random()*130};
       el.addEventListener('pointerdown', (ev)=>{
         ev.preventDefault();
         if(!giftState || !giftState.running || obj.gone) return;
-        obj.gone = true;
-        el.remove();
+        obj.gone = true; el.remove();
         giftState.caught++;
         $('giftScore').textContent = giftState.caught;
         if(giftState.caught >= 12) endGiftGame(true);
@@ -773,36 +743,29 @@ function startGiftGame(){
       area.appendChild(el);
       giftState.list.push(obj);
     }
-
     for(let i=giftState.list.length-1;i>=0;i--){
       const o = giftState.list[i];
       if(o.gone){ giftState.list.splice(i,1); continue; }
       o.y += o.speed*dt;
       o.el.style.top = o.y + 'px';
-      if(o.y > rect.height + 10){
-        o.el.remove();
-        giftState.list.splice(i,1);
-      }
+      if(o.y > rect.height + 10){ o.el.remove(); giftState.list.splice(i,1); }
     }
-
-    if(giftState.time <= 0) { endGiftGame(false); return; }
+    if(giftState.time <= 0){ endGiftGame(false); return; }
     giftRAF = requestAnimationFrame(loop);
   }
   giftRAF = requestAnimationFrame(loop);
 }
-
 function endGiftGame(win){
   if(!giftState || !giftState.running) return;
   giftState.running = false;
   cancelAnimationFrame(giftRAF);
   const caught = giftState.caught;
-  const area = $('giftArea');
-  if(area) area.innerHTML = '';
+  $('giftArea').innerHTML = '';
   addCoins(caught * 3);
   closeOverlay('giftgame');
   if(caught >= 12){
-    toast('🎉 Мини-игра пройдена! +' + (caught*3) + ' ❄️');
-    completeStage(2);
+    toast('🎉 Поймано ' + caught + '! +' + (caught*3) + ' ❄️');
+    completeStage(3);       // <-- ИСПРАВЛЕНО: 3, не 2
   } else {
     toast('Поймано ' + caught + '/12. +' + (caught*3) + ' ❄️. Попробуй ещё!');
   }
@@ -816,9 +779,9 @@ $('giftClose').onclick = ()=>{ endGiftGame(false); };
 const SHOP_ITEMS = [
   {id:'speed', ico:'💨', name:'Скорость +', desc:'Быстрее бегать (+18% за уровень)', price:25, max:3},
   {id:'dmg',   ico:'❄️', name:'Мощные снежки', desc:'+1 урон по снеговикам', price:30, max:2},
-  {id:'hp',    ico:'❤️', name:'Тёплая шуба', desc:'+25 к максимальному здоровью и полное лечение', price:20, max:4},
-  {id:'jump',  ico:'🦵', name:'Пружинистые валенки', desc:'Прыжок выше', price:25, max:3},
-  {id:'magnet',ico:'🧲', name:'Магнит подарков', desc:'Монеты притягиваются с большего расстояния', price:35, max:2}
+  {id:'hp',    ico:'❤️', name:'Тёплая шуба', desc:'+25 к максимальному здоровью', price:20, max:4},
+  {id:'jump',  ico:'🦘', name:'Пружинистые валенки', desc:'Прыжок выше', price:25, max:3},
+  {id:'magnet',ico:'🧲', name:'Магнит подарков', desc:'Больше монет за подарки', price:35, max:2}
 ];
 
 function renderShop(){
@@ -860,7 +823,7 @@ $('shopBtn').onclick = ()=>{ renderShop(); openOverlay('shop'); };
 $('shopClose').onclick = ()=> closeOverlay('shop');
 
 /* =========================================================
-   СЕКРЕТНОЕ МЕНЮ (10 нажатий на ⚙️)
+   СЕКРЕТ
    ========================================================= */
 let settingsClicks = 0, settingsTimer = null;
 $('settingsBtn').onclick = ()=>{
@@ -876,21 +839,19 @@ $('settingsBtn').onclick = ()=>{
 };
 $('codeGo').onclick = ()=>{
   const v = $('codeInput').value.trim();
-  if(v === 'Details'){
+  if(v === 'Falid'){                    // <-- ИСПРАВЛЕНО
     activateGod();
     $('codeWrap').style.display = 'none';
     $('devPanel').style.display = 'block';
-    toast('🔓 Режим Details активирован!');
+    toast('🔓 Режим Falid активирован!');
   } else {
     toast('❌ Неверный код');
   }
 };
-$('codeInput').addEventListener('keydown', e=>{
-  if(e.key === 'Enter') $('codeGo').click();
-});
+$('codeInput').addEventListener('keydown', e=>{ if(e.key === 'Enter') $('codeGo').click(); });
 $('secretClose').onclick = ()=> closeOverlay('secret');
 $('devClose').onclick = ()=> closeOverlay('secret');
-$('devFly').onclick = ()=>{ state.flying = !state.flying; toast(state.flying?'🕊️ Полёт вкл':'Полёт выкл'); };
+$('devFly').onclick = ()=> toggleFly();
 $('devTp').onclick = ()=> godTeleport();
 $('devKill').onclick = ()=> godKillAll();
 $('devSkip').onclick = ()=>{ closeOverlay('secret'); skipToEnd(); };
@@ -900,20 +861,20 @@ function activateGod(){
   state.dmg = 999;
   state.maxHp = 9999;
   state.hp = 9999;
+  updateHpBar();
+  document.getElementById('godBadge').style.display = 'block';
+  document.getElementById('flyToggleBtn').style.display = 'block';
 }
 function godTeleport(){
-  const t = getTarget();
-  if(!t){ toast('Цели нет'); return; }
+  let t = getTarget();
+  if(!t) t = POINTS.santa;
   player.pos.set(t.x, 3, t.z + 4);
   player.vel.set(0,0,0);
   toast('✨ Телепорт');
 }
 function godKillAll(){
   snowmen.forEach(s=>{
-    if(!s.userData.dead){
-      s.userData.dead = true;
-      scene.remove(s);
-    }
+    if(!s.userData.dead){ s.userData.dead = true; scene.remove(s); }
   });
   toast('💀 Все снеговики уничтожены');
   if(state.stage === 3) checkFightDone();
@@ -921,13 +882,13 @@ function godKillAll(){
 function skipToEnd(){
   state.stage = 5;
   state.build = true;
-  santaGroup.children.forEach(c=>{ if(c.geometry && c.geometry.type === 'CylinderGeometry') c.visible = false; });
+  if(cageGroup.visible) cageGroup.visible = false;
   setObjective('🏗️ Режим строительства', '1 — ёлка · 2 — дом · ЛКМ/тап — поставить');
   toast('🏁 Игра пройдена! Режим строительства открыт');
 }
 
 /* =========================================================
-   ЛОГИКА ЭТАПОВ
+   ЭТАПЫ
    ========================================================= */
 function getTarget(){
   if(state.stage === 0){
@@ -943,45 +904,44 @@ function getTarget(){
 
 function updateObjective(){
   switch(state.stage){
-    case 0:
-      setObjective('❄️ Собери снежные кристаллы', `Найдено: ${3 - crystals.filter(c=>!c.userData.taken).length}/3`);
-      break;
-    case 1:
-      setObjective('🧩 Иди к голубому кругу', 'Реши головоломку со снежинками');
-      break;
-    case 2:
-      setObjective('🎁 Иди к жёлтому кругу', 'Мини-игра: поймай 12 подарков');
-      break;
-    case 3:
-      setObjective('⛄ Отбейся от снеговиков', `Осталось: ${snowmen.filter(s=>!s.userData.dead).length}`);
-      break;
-    case 4:
-      setObjective('🎅 Освободи Санту', 'Подойди к клетке и нажми E');
-      break;
-    case 5:
-      setObjective('🏗️ Режим строительства', '1 — ёлка · 2 — дом · ЛКМ/тап — поставить');
-      break;
+    case 0: setObjective('❄️ Собери снежные кристаллы', `Найдено: ${3 - crystals.filter(c=>!c.userData.taken).length}/3`); break;
+    case 1: setObjective('🧩 Иди к голубому кругу', 'Реши головоломку со снежинками'); break;
+    case 2: setObjective('🎁 Иди к жёлтому кругу', 'Мини-игра: поймай 12 подарков'); break;
+    case 3: setObjective('⛄ Отбейся от снеговиков', `Осталось: ${snowmen.filter(s=>!s.userData.dead).length}`); break;
+    case 4: setObjective('🎅 Освободи Санту', 'Подойди к клетке и нажми E'); break;
+    case 5: setObjective('🏗️ Режим строительства', '1 — ёлка · 2 — дом · ЛКМ/тап — поставить'); break;
   }
 }
 
-function completeStage(n){
-  state.stage = n;
+/* ---- ИСПРАВЛЕНО: единая логика прогресса ---- */
+function completeStage(newStage){
+  state.stage = newStage;
   updateObjective();
-  if(n === 1){
+  if(newStage === 1){
+    toast('❄️ Кристаллы собраны!');
+    cutscene('Кристаллы собраны', [
+      'Три снежных кристалла вспыхнули ярким светом...',
+      'Впереди открылась поляна с древними снежинками-тайнами.',
+      'Иди к голубому кругу и реши головоломку!'
+    ]);
+  }
+  if(newStage === 2){
+    addCoins(30);
     toast('✅ Головоломка решена! +30 ❄️');
     cutscene('Головоломка решена', [
       'Снежинки сложились в узор, и путь открылся дальше.',
       'Впереди — поляна с подарками. Поймай их, чтобы добыть снежинки!'
     ]);
   }
-  if(n === 2){
+  if(newStage === 3){
     cutscene('Подарки собраны', [
       'Ты набрал полную сумку подарков!',
-      'Но что это? Из леса выходят снеговики... Они не хотят тебя пускать.',
+      'Но что это? Из леса выходят снеговики...',
       'Приготовься! ЛКМ / кнопка ❄️ — кидать снежки.'
     ]);
   }
-  if(n === 3){
+  if(newStage === 4){
+    addCoins(40);
     cutscene('Снеговики повержены', [
       'Последний снеговик рассыпался в снежную пыль.',
       'Впереди видна клетка. В ней — сам Санта!',
@@ -992,8 +952,7 @@ function completeStage(n){
 
 function checkFightDone(){
   if(state.stage === 3 && snowmen.every(s=>s.userData.dead)){
-    addCoins(40);
-    setTimeout(()=>completeStage(3), 500);
+    setTimeout(()=>completeStage(4), 500);    // <-- ИСПРАВЛЕНО: 4, не 3
   }
 }
 
@@ -1009,7 +968,6 @@ function tryInteract(){
 
 function finalCutscene(){
   state.stage = 5;
-  openOverlay('cutscene');
   cutscene('Санта свободен! 🎅', [
     'Ты поворачиваешь ключ — и клетка с лязгом распахивается.',
     'Санта: «Спасибо тебе, герой! Без тебя Новый год не наступил бы.»',
@@ -1019,28 +977,22 @@ function finalCutscene(){
   ], ()=>{
     state.build = true;
     addCoins(100);
-    // убираем клетку
-    santaGroup.children.forEach(c=>{
-      if(c.geometry && c.geometry.type === 'CylinderGeometry' && c.position.y > 1) c.visible = false;
-    });
-    santaGroup.children.forEach(c=>{ if(c.geometry && c.geometry.type === 'CylinderGeometry') c.visible = false; });
+    cageGroup.visible = false;              // <-- ИСПРАВЛЕНО: только клетка
     updateObjective();
     toast('🏗️ Режим строительства открыт!');
   });
 }
 
 /* =========================================================
-   ОБНОВЛЕНИЕ КАДРА
+   ОБНОВЛЕНИЕ
    ========================================================= */
 function updatePlayer(dt){
   if(state.uiBlock || state.dead) {
-    // всё равно обновляем камеру
     camera.position.copy(player.pos);
     camera.rotation.set(player.pitch, player.yaw, 0);
     return;
   }
 
-  // направление ввода
   let ix = 0, iz = 0;
   if(keys['KeyW'] || keys['ArrowUp']) iz -= 1;
   if(keys['KeyS'] || keys['ArrowDown']) iz += 1;
@@ -1052,23 +1004,17 @@ function updatePlayer(dt){
   if(len > 1){ ix /= len; iz /= len; }
 
   const speed = state.baseSpeed * (1 + state.boosts.speed * 0.18);
-
   const fwd = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
   const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
-  const move = new THREE.Vector3()
-    .addScaledVector(fwd, -iz)
-    .addScaledVector(right, ix);
+  const move = new THREE.Vector3().addScaledVector(fwd, -iz).addScaledVector(right, ix);
   if(move.lengthSq() > 0) move.normalize().multiplyScalar(speed);
 
   player.pos.x += move.x * dt;
   player.pos.z += move.z * dt;
-
-  // границы мира
   const lim = 160;
   player.pos.x = Math.max(-lim, Math.min(lim, player.pos.x));
   player.pos.z = Math.max(-lim, Math.min(lim, player.pos.z));
 
-  // вертикаль
   const eye = 1.7;
   if(state.god && state.flying){
     let vy = 0;
@@ -1080,14 +1026,13 @@ function updatePlayer(dt){
   } else {
     player.vel.y -= 22 * dt;
     player.pos.y += player.vel.y * dt;
-    const jumpPower = state.baseJump * (1 + state.boosts.jump * 0.15);
     if(player.pos.y <= eye){
       player.pos.y = eye;
       player.vel.y = 0;
       player.onGround = true;
     }
-    if((keys['Space'] || (IS_TOUCH && false)) && player.onGround){
-      player.vel.y = jumpPower;
+    if(keys['Space'] && player.onGround){
+      player.vel.y = state.baseJump * (1 + state.boosts.jump * 0.15);
       player.onGround = false;
     }
   }
@@ -1099,7 +1044,6 @@ function updatePlayer(dt){
   if(player.hurtCd > 0) player.hurtCd -= dt;
 }
 
-/* ---- кристаллы ---- */
 function updateCrystals(dt, t){
   crystals.forEach(c=>{
     if(c.userData.taken) return;
@@ -1111,22 +1055,19 @@ function updateCrystals(dt, t){
       addCoins(15);
       toast('❄️ Кристалл найден! +15');
       updateObjective();
-      const left = crystals.filter(x=>!x.userData.taken).length;
-      if(left === 0 && state.stage === 0){
+      if(crystals.every(x=>x.userData.taken) && state.stage === 0){
         setTimeout(()=>completeStage(1), 350);
       }
     }
   });
 }
 
-/* ---- снежки ---- */
 function updateSnowballs(dt){
   for(let i = snowballs.length-1; i>=0; i--){
     const b = snowballs[i];
     b.position.addScaledVector(b.userData.vel, dt);
     b.userData.vel.y -= 12 * dt;
     b.userData.life -= dt;
-
     let hit = false;
     for(const s of snowmen){
       if(s.userData.dead) continue;
@@ -1152,7 +1093,6 @@ function updateSnowballs(dt){
   }
 }
 
-/* ---- снеговики ---- */
 function updateSnowmen(dt){
   snowmen.forEach(s=>{
     if(s.userData.dead) return;
@@ -1177,10 +1117,7 @@ function damagePlayer(n){
   if(player.hurtCd > 0) return;
   player.hurtCd = 0.35;
   state.hp -= n;
-  if(state.hp <= 0){
-    state.hp = 0;
-    respawn();
-  }
+  if(state.hp <= 0){ state.hp = 0; respawn(); }
   updateHpBar();
 }
 function updateHpBar(){
@@ -1197,11 +1134,9 @@ function respawn(){
   toast('🥶 Ты замёрз! Возвращайся в бой.');
 }
 
-/* ---- зоны / взаимодействие ---- */
 function updateZones(dt, t){
   nearInteract = null;
   promptEl.style.display = 'none';
-
   const p = player.pos;
   const check = (pos, key, label)=>{
     if(p.distanceTo(new THREE.Vector3(pos.x, 1.7, pos.z)) < 4.5){
@@ -1212,12 +1147,10 @@ function updateZones(dt, t){
     }
     return false;
   };
-
   if(state.stage === 1) check(POINTS.puzzle, 'puzzle', 'головоломка');
   if(state.stage === 2) check(POINTS.minigame, 'minigame', 'ловля подарков');
   if(state.stage === 4) check(POINTS.santa, 'santa', 'освободить Санту');
 
-  // спавн снеговиков
   if(state.stage === 3 && snowmen.length === 0){
     for(let i=0;i<4;i++){
       const a = i/4 * Math.PI*2;
@@ -1226,20 +1159,15 @@ function updateZones(dt, t){
     updateObjective();
   }
 
-  // пульсация колец
   [zonePuzzle, zoneMinigame, zoneFight, zoneSanta].forEach(z=>{
     z.ring.material.opacity = 0.45 + Math.sin(t*3)*0.3;
     z.ring.scale.setScalar(1 + Math.sin(t*2)*0.05);
   });
 }
 
-/* ---- стрелка-помощник ---- */
 function updateArrow(t){
   const target = getTarget();
-  if(!target){
-    arrowGroup.visible = false;
-    return;
-  }
+  if(!target){ arrowGroup.visible = false; return; }
   arrowGroup.visible = true;
   arrowGroup.position.set(player.pos.x, player.pos.y + 1.9 + Math.sin(t*3)*0.12, player.pos.z);
   const dx = target.x - player.pos.x;
@@ -1247,7 +1175,6 @@ function updateArrow(t){
   arrowGroup.rotation.y = Math.atan2(dx, dz);
 }
 
-/* ---- снег ---- */
 function updateSnow(dt){
   const pts = window._snow;
   if(!pts) return;
@@ -1265,7 +1192,6 @@ function updateSnow(dt){
   pos.needsUpdate = true;
 }
 
-/* ---- удалённые игроки ---- */
 function updateRemotes(dt){
   remotes.forEach(r=>{
     r.mesh.position.lerp(r.target, Math.min(1, dt*10));
@@ -1273,8 +1199,14 @@ function updateRemotes(dt){
   });
 }
 
+function updateTouchUI(){
+  if(!IS_TOUCH) return;
+  downBtn.style.display = (state.god && state.flying) ? 'block' : 'none';
+  jumpBtn.textContent = (state.god && state.flying) ? '⬆️' : '🦘';
+}
+
 /* =========================================================
-   ГЛАВНЫЙ ЦИКЛ
+   ЦИКЛ
    ========================================================= */
 let elapsed = 0;
 function animate(){
@@ -1290,6 +1222,7 @@ function animate(){
   updateArrow(elapsed);
   updateSnow(dt);
   updateRemotes(dt);
+  updateTouchUI();
 
   santaGroup.rotation.y += dt * 0.3;
 
@@ -1318,39 +1251,35 @@ $('fsbtn').onclick = async ()=>{
   }catch(e){ toast('Полный экран недоступен'); }
   $('fsbtn').style.display = 'none';
 };
-
 document.addEventListener('fullscreenchange', ()=>{
   $('fsbtn').style.display = document.fullscreenElement ? 'none' : 'block';
 });
 
-// инициализация
 applyBoosts();
 state.hp = state.maxHp;
 updateHpBar();
 updateObjective();
 coinsEl.textContent = state.coins;
 $('shopCoins').textContent = state.coins;
-
 animate();
 
-// вступительная кат-сцена
 setTimeout(()=>{
   cutscene('Новогодняя Одиссея', [
     '❄️ Канун Нового года. Ты выходишь на заснеженную поляну...',
     'Злой Cold Lord похитил Санту и запер его в ледяной клетке в глубине леса.',
     'Без Санты Новый год не наступит. Только ты можешь его спасти!',
     'Собери три снежных кристалла — они откроют путь дальше.',
-    'Управление: WASD / джойстик — ходьба, мышь / свайп — обзор, ЛКМ / ❄️ — снежок, E — действие.',
+    '🕹️ Управление: WASD / джойстик — ходьба, мышь / свайп — обзор.',
+    '❄️ ЛКМ / кнопка ❄️ — снежок. E / кнопка E — действие.',
+    '🦘 Пробел / кнопка 🦘 — прыжок.',
+    '🕊️ Полёт — только в секретном режиме (F или кнопка 🕊️).',
     'Стрелка над головой всегда показывает, куда идти. Удачи! 🎄'
-  ], ()=>{
-    toast('❄️ Найди 3 кристалла!');
-  });
+  ], ()=>{ toast('❄️ Найди 3 кристалла!'); });
 }, 400);
 
-// авто-сохранение подсказки про сеть
 setTimeout(()=>{
   if(netChannel) toast('🌐 Локальная сеть активна: открой игру во второй вкладке');
 }, 9000);
 </script>
 </body>
-                          </html>
+  </html>
